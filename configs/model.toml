@@ -1,0 +1,7 @@
+# Q3 experimental baseline only; Tam will compare additional approaches in Q3/Q4.
+# Class 0 means an incorrect first attempt / help request (possible learning risk).
+c = 1.0
+max_iter = 500
+solver = "liblinear"
+class_weight = "balanced"
+risk_threshold = 0.50
