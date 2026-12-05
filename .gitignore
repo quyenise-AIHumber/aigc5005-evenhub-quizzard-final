@@ -1,0 +1,16 @@
+# Never publish real or pseudonymous learner-level data
+/data/raw/
+/data/processed/
+
+# Local secrets and environments
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+*.pyc
