@@ -1,0 +1,46 @@
+{
+  "stage": "Q3-validation-only-pilot",
+  "run_id": "eae25840b73c",
+  "source_sha256": "162ef8d2d28bcbfea6591a282994062bd8d5eaa00636544292a0d268dca6e5da",
+  "train_fingerprint": "d34ce13e1ec32a4eb390b6c8442ab2fa192ee3bad6201db1ec944c7be5a39d59",
+  "features": [
+    "skill",
+    "answer_type",
+    "tutor_mode"
+  ],
+  "risk_label": 0,
+  "train_rows": 157262,
+  "validation_rows": 49386,
+  "results": [
+    {
+      "candidate": "majority_class",
+      "accuracy": 0.6497387923703074,
+      "balanced_accuracy": 0.5,
+      "precision_at_risk": 0.0,
+      "recall_at_risk": 0.0,
+      "f2_at_risk": 0.0,
+      "true_risk_alerts": 0,
+      "missed_risks": 17298,
+      "false_alarms": 0,
+      "correct_no_alerts": 32088,
+      "validation_rows": 49386
+    },
+    {
+      "candidate": "logistic_regression",
+      "accuracy": 0.5604827278985948,
+      "balanced_accuracy": 0.5785322261975889,
+      "precision_at_risk": 0.41685528896936774,
+      "recall_at_risk": 0.638802173661695,
+      "f2_at_risk": 0.577324973876698,
+      "true_risk_alerts": 11050,
+      "missed_risks": 6248,
+      "false_alarms": 15458,
+      "correct_no_alerts": 16630,
+      "validation_rows": 49386
+    }
+  ],
+  "pilot_candidate": "logistic_regression",
+  "pilot_selection": "predeclared teaching pilot; not final model selection",
+  "test_evaluated": false,
+  "pilot_version": "skipped: validation-only rerun"
+}

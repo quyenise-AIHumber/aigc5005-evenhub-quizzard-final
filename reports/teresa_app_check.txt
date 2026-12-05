@@ -1,0 +1,19 @@
+Reviewer: Teresa Christian
+Model: v0001
+
+Actual running-server line:
+Running on local URL:  http://127.0.0.1:7860
+
+Valid hypothetical input:
+skill: addition and subtraction positive decimals
+answer_type: algebra
+tutor_mode: test
+
+Observed probability: 43.0%
+Observed decision message: No additional - practice flag at this pilot threshold. Pilot version V0001;threshold 50%. Academic demonstration only; not a student diagnosis or automated decision. 
+
+Observed missing-input message: Input error: skill is required
+
+Observed missing-model startup message: STARTUP ERROR: Model version v9999 not found. Available: v0001
+
+No learner records were entered.

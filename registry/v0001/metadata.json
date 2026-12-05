@@ -1,0 +1,52 @@
+{
+  "version": "v0001",
+  "status": "pilot-validation-only",
+  "candidate": "logistic_regression",
+  "model_sha256": "417186a245e6c7a3f66dd6ebbf085e605b96485f89ee74d108a93158d2779186",
+  "risk_threshold": 0.5,
+  "approved_features": [
+    "skill",
+    "answer_type",
+    "tutor_mode"
+  ],
+  "target": "correct",
+  "risk_label": 0,
+  "validation_metrics": {
+    "candidate": "logistic_regression",
+    "accuracy": 0.5604827278985948,
+    "balanced_accuracy": 0.5785322261975889,
+    "precision_at_risk": 0.41685528896936774,
+    "recall_at_risk": 0.638802173661695,
+    "f2_at_risk": 0.577324973876698,
+    "true_risk_alerts": 11050,
+    "missed_risks": 6248,
+    "false_alarms": 15458,
+    "correct_no_alerts": 16630,
+    "validation_rows": 49386
+  },
+  "source_sha256": "162ef8d2d28bcbfea6591a282994062bd8d5eaa00636544292a0d268dca6e5da",
+  "train_fingerprint": "d34ce13e1ec32a4eb390b6c8442ab2fa192ee3bad6201db1ec944c7be5a39d59",
+  "split_settings": {
+    "seed": 42,
+    "train_share": 0.6,
+    "validation_share": 0.2,
+    "test_share": 0.2,
+    "min_eligible_rows": 1000
+  },
+  "model_settings": {
+    "c": 1.0,
+    "max_iter": 500,
+    "solver": "liblinear",
+    "class_weight": "balanced",
+    "risk_threshold": 0.5
+  },
+  "git_sha": "bfa1efeab63188cc51b74c83730ce0d08a5724fa",
+  "environment": {
+    "python": "3.14.7",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "joblib": "1.5.3"
+  },
+  "test_evaluated": false
+}

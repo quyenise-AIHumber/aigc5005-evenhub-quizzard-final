@@ -1,0 +1,6 @@
+# Quizzard Q2: source code does not hardcode experiment decisions.
+seed = 42
+train_share = 0.60
+validation_share = 0.20
+test_share = 0.20
+min_eligible_rows = 1000
