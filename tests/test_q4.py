@@ -46,9 +46,7 @@ def pilot_registry(tmp_path_factory):
                     "correct": int((student + question) % 3 != 0),
                     "original": 1,
                     "skill_name": "Fractions" if question % 2 else "Geometry",
-                    "answer_type": (
-                        "multiple_choice" if question % 2 else "algebra"
-                    ),
+                    "answer_type": ("multiple_choice" if question % 2 else "algebra"),
                     "tutor_mode": "tutor" if student % 2 else "test",
                     "hint_count": 1000 + student,
                     "answer_text": "not for model input",
@@ -331,13 +329,16 @@ def test_successful_main_disables_public_share(local_registry, monkeypatch):
             assert kwargs["show_error"] is False
 
     monkeypatch.setattr(app_module, "build_app", lambda service: FakeDemo())
-    assert main(
-        {
-            "QUIZZARD_MODEL_ROOT": str(local_registry),
-            "QUIZZARD_MODEL_VERSION": "v0001",
-            "QUIZZARD_PORT": "7862",
-        }
-    ) == 0
+    assert (
+        main(
+            {
+                "QUIZZARD_MODEL_ROOT": str(local_registry),
+                "QUIZZARD_MODEL_VERSION": "v0001",
+                "QUIZZARD_PORT": "7862",
+            }
+        )
+        == 0
+    )
 
 
 def test_busy_port_returns_readable_message(local_registry, monkeypatch, capsys):

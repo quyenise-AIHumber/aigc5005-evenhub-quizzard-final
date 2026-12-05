@@ -129,9 +129,7 @@ def _categories_from_fitted_pipeline(model):
     if list(getattr(model, "feature_names_in_", [])) != list(FEATURES):
         raise ModelStartupError("Model feature order differs from Q2 approved features")
     try:
-        encoder = model.named_steps["preprocess"].named_transformers_[
-            "categorical"
-        ]
+        encoder = model.named_steps["preprocess"].named_transformers_["categorical"]
         arrays = encoder.categories_
     except (AttributeError, KeyError, TypeError) as exc:
         raise ModelStartupError("Pilot categorical encoder was not fitted") from exc

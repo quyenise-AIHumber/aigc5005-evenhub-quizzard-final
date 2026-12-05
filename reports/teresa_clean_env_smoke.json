@@ -1,0 +1,22 @@
+{
+  "stage": "Q4 pilot smoke checks - no UI server launched",
+  "model_version": "v0001",
+  "features": [
+    "skill",
+    "answer_type",
+    "tutor_mode"
+  ],
+  "example_inputs": {
+    "skill": "absolute value",
+    "answer_type": "algebra",
+    "tutor_mode": "test"
+  },
+  "probability_at_risk": 0.18561782,
+  "threshold": 0.5,
+  "decision": "No additional-practice flag at this pilot threshold",
+  "invalid_input_message": "Input error: skill is required",
+  "missing_version_message": "STARTUP ERROR: Model version v9999 not found. Available: v0001",
+  "held_out_test_evaluated": false,
+  "live_gradio_start_verified": false,
+  "student_rows_saved": false
+}

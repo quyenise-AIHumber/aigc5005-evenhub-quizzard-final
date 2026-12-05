@@ -93,9 +93,7 @@ def main(environ=None):
     print("Verify Gradio's 'Running on local URL' line to confirm the server is live.")
     # Do not enable an internet tunnel for sponsor-linked academic work.
     try:
-        demo.launch(
-            server_name=host, server_port=port, share=False, show_error=False
-        )
+        demo.launch(server_name=host, server_port=port, share=False, show_error=False)
     except OSError as exc:
         print(
             f"STARTUP ERROR: Local Gradio server could not start on "
