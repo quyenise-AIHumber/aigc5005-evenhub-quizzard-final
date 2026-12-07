@@ -1,0 +1,46 @@
+{
+  "source_sha256": "162ef8d2d28bcbfea6591a282994062bd8d5eaa00636544292a0d268dca6e5da",
+  "settings": {
+    "seed": 42,
+    "train_share": 0.6,
+    "validation_share": 0.2,
+    "test_share": 0.2,
+    "min_eligible_rows": 1000
+  },
+  "approved_features": [
+    "skill",
+    "answer_type",
+    "tutor_mode"
+  ],
+  "target": "correct",
+  "exclusions": {
+    "source_rows": 346860,
+    "excluded_non_main": 71402,
+    "excluded_missing_skill_after_main": 16059,
+    "excluded_open_response_after_prior_filters": 8,
+    "eligible_rows": 259391
+  },
+  "splits": {
+    "train": {
+      "rows": 157262,
+      "unique_learners": 2497,
+      "row_share": 0.606274,
+      "positive_rate": 0.661304
+    },
+    "validation": {
+      "rows": 49386,
+      "unique_learners": 833,
+      "row_share": 0.190392,
+      "positive_rate": 0.649739
+    },
+    "test": {
+      "rows": 52743,
+      "unique_learners": 833,
+      "row_share": 0.203334
+    }
+  },
+  "train_fingerprint": "d34ce13e1ec32a4eb390b6c8442ab2fa192ee3bad6201db1ec944c7be5a39d59",
+  "grouping": "Each learner belongs to exactly one partition",
+  "caution": "Group proportions are approximate by rows; response IDs are not assumed chronological.",
+  "privacy": "Aggregate report only; no individual student rows exported"
+}

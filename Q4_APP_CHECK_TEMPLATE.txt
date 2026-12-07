@@ -1,0 +1,35 @@
+EVENHUB QUIZZARD Q4 — REAL GRADIO APPLICATION CHECK
+Date and evaluator: [FILL IN]
+Source branch / Git SHA: [FILL IN]
+
+1. ACTUAL APPLICATION STARTUP
+Command: $env:QUIZZARD_MODEL_ROOT="registry"; $env:QUIZZARD_MODEL_VERSION="v0001"; python app.py
+Pilot integrity: [paste exact result of python -m quizzard.q3 --verify v0001]
+Actual terminal line "* Running on local URL: http://127.0.0.1:7860" OR actual local port: [FILL IN]
+Browser opened on the actual local URL: [YES / NO]
+
+2. VALID PREDICTION — USE THE REAL BROWSER OUTPUT
+Inputs:
+  skill = [SELECTED VALUE]
+  answer_type = [SELECTED VALUE]
+  tutor_mode = [SELECTED VALUE]
+Output probability P(correct=0) = [COPY ACTUAL DISPLAYED PERCENTAGE]
+Output teacher-review message = [COPY ACTUAL DISPLAYED MESSAGE]
+
+3. INVALID INPUT — USE THE REAL BROWSER OUTPUT
+Action: Clear the 'Mathematics skill' dropdown and press the button.
+Actual displayed message = [COPY ACTUAL "Input error: skill is required" OR REPORT ISSUE]
+Python traceback shown to user? [NO / YES: investigate]
+
+4. MISSING MODEL VERSION — USE THE REAL TERMINAL OUTPUT
+Stop the app. Set $env:QUIZZARD_MODEL_VERSION="v9999" and run python app.py.
+Actual startup error = [COPY ACTUAL "STARTUP ERROR: ..." LINE]
+Python traceback? [NO / YES: investigate]
+Restore $env:QUIZZARD_MODEL_VERSION="v0001".
+
+CONTROLS
+Only 3 input fields; no student names/IDs or answer text: [VERIFIED / NOT VERIFIED]
+No training or held-out TEST evaluation during Q4: [VERIFIED / NOT VERIFIED]
+User-visible pilot/academic limitation text present: [VERIFIED / NOT VERIFIED]
+
+IMPORTANT: Fill from observations. Do not treat a CLI smoke test as a live UI test.

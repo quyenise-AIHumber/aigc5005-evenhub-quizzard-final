@@ -1,0 +1,21 @@
+{
+  "dataset": "ASSISTments 2009-2010 Skill Builder (corrected collapsed)",
+  "official_source": "https://sites.google.com/site/assistmentsdata/home/2009-2010-assistment-data/skill-builder-data-2009-2010",
+  "raw_rows": 346860,
+  "columns": 31,
+  "unique_interactions": 346860,
+  "unique_learners": 4217,
+  "unique_problems": 26688,
+  "label_0": 123042,
+  "label_1": 223818,
+  "first_attempt_success_rate": 0.645269,
+  "main_problem_rows": 275458,
+  "rows_without_skill": 63755,
+  "eligible_main_problem_rows": 259399,
+  "duplicate_order_ids": 0,
+  "contains_student_level_data": true,
+  "data_redistribution": "DO NOT commit raw or processed learner-level CSV",
+  "sha256": "162ef8d2d28bcbfea6591a282994062bd8d5eaa00636544292a0d268dca6e5da",
+  "file_size_bytes": 64412812,
+  "file_name": "skill_builder_data_corrected_collapsed.csv"
+}
