@@ -1,0 +1,35 @@
+EVENHUB QUIZZARD Q4 — REAL GRADIO APPLICATION CHECK
+Date and evaluator: 2026-12-07, Imah
+Source branch / Git SHA: main / c9e7012
+
+1. ACTUAL APPLICATION STARTUP
+Command: $env:QUIZZARD_MODEL_ROOT="registry"; $env:QUIZZARD_MODEL_VERSION="v0001"; python app.py
+Pilot integrity: PILOT INTEGRITY: PASS | version=v0001 | SHA-256: 417186a245e6c7a3f66dd6ebbf085e605b96485f89ee74d108a93158d2779186 | Held-out test evaluated: False
+Actual terminal line "* Running on local URL: http://127.0.0.1:7862" OR actual local port: 7862
+Browser opened on the actual local URL: YES
+
+2. VALID PREDICTION — USE THE REAL BROWSER OUTPUT
+Inputs:
+  skill = absolute value
+  answer_type = algebra
+  tutor_mode = test
+Output probability P(correct=0) = 18.6%
+Output teacher-review message = No additional-practice flag at this pilot threshold. Pilot version v0001; threshold 50%. Academic demonstration only; not a student diagnosis or automated decision.
+
+3. INVALID INPUT — USE THE REAL BROWSER OUTPUT
+Action: Clear the 'Mathematics skill' dropdown and press the button.
+Actual displayed message = Input error: skill is required
+Python traceback shown to user? NO
+
+4. MISSING MODEL VERSION — USE THE REAL TERMINAL OUTPUT
+Stop the app. Set $env:QUIZZARD_MODEL_VERSION="v9999" and run python app.py.
+Actual startup error = STARTUP ERROR: Model version v9999 not found. Available: v0001
+Python traceback? NO
+Restore $env:QUIZZARD_MODEL_VERSION="v0001".
+
+CONTROLS
+Only 3 input fields; no student names/IDs or answer text: VERIFIED
+No training or held-out TEST evaluation during Q4: VERIFIED
+User-visible pilot/academic limitation text present: VERIFIED
+
+IMPORTANT: Fill from observations. Do not treat a CLI smoke test as a live UI test.
