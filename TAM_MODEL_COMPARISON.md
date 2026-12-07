@@ -73,7 +73,7 @@ is not replaced by this comparison.
 
 ## 6. Results (validation only)
 
-Run `a1b172b119a2` | source SHA-256 `162ef8d2d28bcbfea6591a282994062bd8d5eaa00636544292a0d268dca6e5da` | seeds `[11, 22, 33, 44, 55]` | test evaluated: `False`
+Run `0f85ebad6bc7` | source SHA-256 `162ef8d2d28bcbfea6591a282994062bd8d5eaa00636544292a0d268dca6e5da` | seeds `[11, 22, 33, 44, 55]` | test evaluated: `False`
 
 | Candidate | Seeds | PR-AUC (risk) | ROC-AUC (risk) | F2 @0.50 | Recall @0.50 | Precision @0.50 | Alert rate @0.50 | Precision @budget | Recall @budget |
 |---|---|---|---|---|---|---|---|---|---|
@@ -83,19 +83,19 @@ Run `a1b172b119a2` | source SHA-256 `162ef8d2d28bcbfea6591a282994062bd8d5eaa0063
 | random_forest | 5 | 0.4438 ± 0.0015 | 0.6112 ± 0.0009 | 0.6415 ± 0.0044 | 0.7535 ± 0.0093 | 0.4024 ± 0.0020 | 0.6559 ± 0.0114 | 0.4720 ± 0.0026 | 0.2695 ± 0.0015 |
 | pytorch_mlp | 5 | 0.4584 ± 0.0006 | 0.6177 ± 0.0006 | 0.5754 ± 0.0065 | 0.6342 ± 0.0107 | 0.4197 ± 0.0020 | 0.5294 ± 0.0112 | 0.4842 ± 0.0021 | 0.2765 ± 0.0012 |
 
-Under the predeclared validation-only rule, `pytorch_mlp` won with a mean PR-AUC (risk) of `0.4584 ± 0.0006` (exceeding the `alert_all` baseline floor of `0.3503` by `+0.1081`). It beat `logistic_regression` (`0.4559 ± 0.0000`) by `+0.0025` PR-AUC and `random_forest` (`0.4438 ± 0.0015`) by `+0.0146` PR-AUC. Because this `+0.0025` margin over `logistic_regression` exceeds both the `0.002` tie-break margin and the seed standard deviation (`0.0006`, roughly four times smaller than the gap), `pytorch_mlp` is selected rather than falling back to the simpler linear baseline.
+Under the predeclared validation-only selection rule, `pytorch_mlp` is selected with a mean PR-AUC (risk) of `0.4584 ± 0.0006`, ahead of `logistic_regression` (`0.4559 ± 0.0000`) by `+0.0025` and `random_forest` (`0.4438 ± 0.0015`) by `+0.0146` (with `alert_all` at `0.3503 ± 0.0000`). Although `+0.0025` clears the `0.002` tie-break margin and is about four times the MLP's `0.0006` seed standard deviation, the practical gain is very small, and all three models show modest discrimination overall (ROC-AUC around `0.61–0.62`, and Precision@20% budget around `0.48` versus the `0.35` base rate). Choosing `pytorch_mlp` also introduces extra serialization and runtime considerations for Imah's Q4 app, which expects scikit-learn `joblib` artifacts rather than PyTorch models; we keep the predeclared rule unchanged here and flag whether to adopt `pytorch_mlp` or stay with `logistic_regression` for review with Quyen.
 
 ## 7. Failure patterns
 
-Across the 61 displayed validation segments (`min_rows >= 200`, `min_learners >= 30`; 58 smaller segments covering 4,435 rows were suppressed for privacy), `pytorch_mlp` (seed 11) shows two distinct error patterns:
+Across the 61 displayed validation segments (`min_rows >= 200`, `min_learners >= 30`; 58 smaller segments covering 4,435 rows are suppressed for privacy), `pytorch_mlp` exhibits two clear patterns:
 
-1. **Positive calibration drift causing concentrated false alarms on moderate-risk skills.**
-   - **Segments:** `skill=least common multiple` (580 rows, 68 learners) has an observed risk rate of `0.310` versus a mean predicted risk of `0.507` (calibration gap `+0.197`), yielding `0` missed risks but `400` false alarms (`recall_at_risk = 1.000`, `precision_at_risk = 0.310`). Similarly, `skill=circle graph` (1,033 rows, 113 learners) has an observed risk rate of `0.446` versus `0.636` predicted (gap `+0.190`), producing `572` false alarms with `0` missed risks.
-   - **Cautious explanation:** Inverse-prevalence class weighting (`pos_weight`) shifts predicted probabilities upward, and because the model sees only three coarse context features (`skill`, `answer_type`, `tutor_mode`) with no student-level history, every attempt in these skills is pushed just above the `0.50` alert threshold even when many learners answer correctly on the first try.
+1. **Upward probability drift driving high false-alarm counts on several skills.**
+   - **Segments:** On `skill=least common multiple` (580 rows, 68 learners), observed risk is `0.310` against a mean predicted risk of `0.507` (calibration gap `+0.197`), leading to `0` missed risks and `400` false alarms (`recall_at_risk = 1.000`, `precision_at_risk = 0.310`). Similarly, `skill=circle graph` (1,033 rows, 113 learners) has an observed risk of `0.446` versus `0.636` predicted (gap `+0.190`), resulting in `572` false alarms and `0` missed risks.
+   - **Cautious explanation:** Positive-class weighting (`pos_weight`) raises predicted risk scores, and because inputs are limited to three coarse context fields (`skill`, `answer_type`, `tutor_mode`) without learner history, attempts in these skills can cross the `0.50` threshold even when many first attempts succeed.
 
-2. **All-or-nothing thresholding and missed risks in large high-volume contexts and sub-threshold skills.**
-   - **Segments:** On `skill=addition and subtraction fractions` (2,181 rows, 278 learners), the observed risk rate is `0.332` while mean predicted risk is `0.458` (gap `+0.126`); because every row in this segment scores slightly below `0.50`, the model records `725` missed risks and `0` false alarms (`recall_at_risk = 0.000`). At the macro context level, `tutor_mode=tutor` (49,331 rows, 832 learners; observed risk `0.350`, predicted `0.480`) concentrates `6,607` missed risks alongside `14,566` false alarms.
-   - **Cautious explanation:** With only categorical context features, rows sharing the same `(skill, answer_type, tutor_mode)` tuple receive identical predicted probabilities; when a segment's probability sits just under `0.50`, a fixed cut-off misses every risk event in that group, whereas lowering the threshold globally would further inflate false alarms in `tutor_mode=tutor`.
+2. **Missed risks when segment scores fall below `0.50` or accumulate across large high-volume slices.**
+   - **Segments:** On `skill=addition and subtraction fractions` (2,181 rows, 278 learners), observed risk is `0.332` and mean predicted risk is `0.458` (gap `+0.126`), producing `725` missed risks and `0` false alarms (`recall_at_risk = 0.000`). In the high-volume `tutor_mode=tutor` slice (49,331 rows, 832 learners; observed risk `0.350`, predicted `0.480`), the model records `6,607` missed risks alongside `14,566` false alarms.
+   - **Cautious explanation:** Identical context combinations receive the same predicted probability, so any group whose probability stays just under `0.50` gets zero alerts under a fixed `0.50` cut-off, while lowering the threshold globally would add even more false alarms in large slices like `tutor_mode=tutor`.
 
 ## 8. Limitations
 
