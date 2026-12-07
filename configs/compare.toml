@@ -1,0 +1,35 @@
+# Tam's model-comparison settings. Split and Logistic Regression settings stay
+# in base.toml / model.toml so this experiment uses the exact Q2/Q3 contract.
+# Model-initialisation seeds only: the student split seed (42) is NOT changed.
+seeds = [11, 22, 33, 44, 55]
+
+# Random Forest (sparse one-hot input; shallow leaves limit memorising skills).
+rf_n_estimators = 200
+rf_min_samples_leaf = 50
+rf_max_depth = 12
+rf_class_weight = "balanced_subsample"
+
+# Small PyTorch MLP on the same one-hot columns.
+nn_hidden_units = 32
+nn_dropout = 0.10
+nn_epochs = 6
+nn_batch_size = 1024
+nn_learning_rate = 0.001
+nn_weight_decay = 0.00001
+
+# Operational metric: teachers can review only this share of responses.
+alert_budget = 0.20
+
+# Segment reporting never shows groups smaller than these (privacy).
+segment_min_rows = 200
+segment_min_learners = 30
+segment_report_top_n = 12
+
+# SELECTION RULE, declared BEFORE any comparison run and VALIDATION-only:
+# 1. Baselines (majority_class, alert_all) are never selectable.
+# 2. A candidate must beat alert_all on mean PR-AUC (risk class) to be eligible.
+# 3. Highest mean validation PR-AUC (risk class) wins.
+# 4. If candidates are within `selection_tie_margin`, prefer the simpler one
+#    in this order: logistic_regression, random_forest, pytorch_mlp.
+selection_metric = "pr_auc_risk"
+selection_tie_margin = 0.002
