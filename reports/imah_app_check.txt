@@ -1,0 +1,40 @@
+EVENHUB QUIZZARD Q4 — REAL GRADIO APPLICATION CHECK
+Date and evaluator: 12/8/2026, Imah
+Source branch / Git SHA: feat/imah-model-integration / c72ff3d
+
+1. ACTUAL APPLICATION STARTUP
+Command: $env:QUIZZARD_MODEL_ROOT="registry"; $env:QUIZZARD_MODEL_VERSION="v0001"; python app.py
+Pilot integrity: PILOT INTEGRITY: PASS | version=v0001
+SHA-256: 417186a245e6c7a3f66dd6ebbf085e605b96485f89ee74d108a93158d2779186
+Held-out test evaluated: False
+Actual terminal line: STARTUP CHECKS PASSED | version=v0001 | root=registry | requested_url=http://127.0.0.1:7860
+Actual terminal line: Running on local URL: http://127.0.0.1:7860
+Browser opened on the actual local URL: YES
+
+2. VALID PREDICTION — USE THE REAL BROWSER OUTPUT
+Inputs:
+  skill = absolute value
+  answer_type = algebra
+  tutor_mode = test
+Output probability P(correct=0) = 18.6%
+Displayed message: Estimated probability of incorrect first attempt or help request: 18.6%. No additional-practice flag at this pilot threshold. Pilot version v0001; threshold 50%; use as a teaching pilot, not a mastery decision.
+
+3. INVALID INPUT — REAL BROWSER OUTPUT
+Inputs:
+  skill = [cleared / empty]
+  answer_type = algebra
+  tutor_mode = test
+Displayed decision textbox: Input error: skill is required
+Note: App did not crash, probability box was empty. This is a controlled user input error, not a Python traceback.
+
+4. MISSING MODEL VERSION — REAL TERMINAL OUTPUT
+Command: $env:QUIZZARD_MODEL_VERSION="v9999"; python app.py
+Actual output: STARTUP ERROR: Model version v9999 not found. Available: v0001
+Restored to: $env:QUIZZARD_MODEL_VERSION="v0001"
+
+5. SMOKE + TESTS — REAL OUTPUT
+Smoke: Q4 SMOKE: PASS (core inference, input checks, missing version)
+Smoke example: {'skill': 'absolute value', 'answer_type': 'algebra', 'tutor_mode': 'test'} -> Probability of incorrect/help: 18.6%
+Tests: python -m pytest -q -> 130 passed in 26.20s
+
+Conclusion: Live Gradio app verified on local hardware with trusted v0001 only. No student IDs or raw records in this file. Held-out TEST data were NOT evaluated.
