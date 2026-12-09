@@ -1,0 +1,4 @@
+# Execution responsibility: Quyen; model design/comparison remains Tam.
+# Frozen before creating Quyen's execution of Tam-selected candidate. The student split remains seed 42.
+model_seed = 11
+training_partition = "train_only"
