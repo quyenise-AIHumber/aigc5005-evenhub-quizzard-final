@@ -3,11 +3,11 @@
   "candidate_sha256": "aeafe0a7096db338a7b4014bfbf75cef3222babcff79ec83f9f8da375331c38d",
   "quyen_release_signoff": true,
   "quyen_release_signoff_evidence": "https://github.com/quyenise-AIHumber/aigc5005-evenhub-quizzard-final/issues/7#issuecomment-7562578116",
-  "teresa_data_review": false,
-  "teresa_data_review_evidence": "",
-  "tam_selection_review": false,
-  "tam_selection_review_evidence": "",
-  "imah_serving_review": false,
-  "imah_serving_review_evidence": "",
+  "teresa_data_review": true,
+  "teresa_data_review_evidence": "https://github.com/quyenise-AIHumber/aigc5005-evenhub-quizzard-final/issues/7#issuecomment-7562629599",
+  "tam_selection_review": true,
+  "tam_selection_review_evidence": "https://github.com/quyenise-AIHumber/aigc5005-evenhub-quizzard-final/issues/7#issuecomment-7562624849",
+  "imah_serving_review": true,
+  "imah_serving_review_evidence": "https://github.com/quyenise-AIHumber/aigc5005-evenhub-quizzard-final/issues/7#issuecomment-7562814367",
   "model_publication_approved": false
 }
