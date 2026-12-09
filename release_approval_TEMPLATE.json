@@ -1,0 +1,12 @@
+{
+  "candidate_sha256": "REPLACE_WITH_ACTUAL_SHA256",
+  "quyen_release_signoff": false,
+  "quyen_release_signoff_evidence": "",
+  "teresa_data_review": false,
+  "teresa_data_review_evidence": "",
+  "tam_selection_review": false,
+  "tam_selection_review_evidence": "",
+  "imah_serving_review": false,
+  "imah_serving_review_evidence": "",
+  "model_publication_approved": false
+}
