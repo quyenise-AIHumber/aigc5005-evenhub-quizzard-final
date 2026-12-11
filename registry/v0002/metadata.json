@@ -1,0 +1,70 @@
+{
+  "approved_evidence": {
+    "imah_serving_review": "https://github.com/quyenise-AIHumber/aigc5005-evenhub-quizzard-final/issues/7#issuecomment-7562814367",
+    "quyen_release_signoff": "https://github.com/quyenise-AIHumber/aigc5005-evenhub-quizzard-final/issues/7#issuecomment-7562578116",
+    "tam_selection_review": "https://github.com/quyenise-AIHumber/aigc5005-evenhub-quizzard-final/issues/7#issuecomment-7562624849",
+    "teresa_data_review": "https://github.com/quyenise-AIHumber/aigc5005-evenhub-quizzard-final/issues/7#issuecomment-7562629599"
+  },
+  "approved_features": [
+    "skill",
+    "answer_type",
+    "tutor_mode"
+  ],
+  "assigned_execution_owner": "Quyen (candidate training and verification)",
+  "candidate": "pytorch_mlp",
+  "class_order": [
+    0,
+    1
+  ],
+  "compare_config_sha256": "be8634fb29754c15e42853a3afe990970c7c8214124062ec8439ce9e073050aa",
+  "comparison_report_sha256": "6de441787e3abcf3ffe87a92e5ea24ed97f60ad8de178713dd14f60e096334fa",
+  "environment": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.12.16",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cpu"
+  },
+  "final_release_owner": "Quyen",
+  "git_sha": "b8a81bbe9aaeed66c7a1cde910eb622b1445f175",
+  "model_author": "Tam (MLP design and validation comparison)",
+  "model_config_sha256": "33deaa264832f5c85a271055412b5e5fe952a0f4c79eddc5a08a0c9bade16ae4",
+  "model_seed": 11,
+  "model_sha256": "aeafe0a7096db338a7b4014bfbf75cef3222babcff79ec83f9f8da375331c38d",
+  "one_time_test_lock": "reports\\test_evaluation.lock",
+  "policy_sha256": "0309fd31ef7f82193cc4fef9b29218eb18abcb5d918f4add8119c5205ee1cd17",
+  "reference_seed_pr_auc_risk": 0.4589184113454388,
+  "risk_label": 0,
+  "risk_threshold": 0.5,
+  "selection_mean_pr_auc_risk": 0.45838585295129786,
+  "source_sha256": "162ef8d2d28bcbfea6591a282994062bd8d5eaa00636544292a0d268dca6e5da",
+  "split_seed": 42,
+  "status": "released",
+  "target": "correct",
+  "test_evaluated": true,
+  "test_metrics": {
+    "accuracy_at_threshold": 0.570710805225338,
+    "budget_alert_count": 10549,
+    "budget_fraction": 0.2,
+    "false_alarms": 15685,
+    "missed_risks": 6957,
+    "precision_at_budget": 0.4823205991089203,
+    "recall_at_budget": 0.2803769218052571,
+    "risk_f2_at_threshold": 0.5625207363542222,
+    "risk_pr_auc": 0.45260133186502266,
+    "risk_precision_at_threshold": 0.41637209302325584,
+    "risk_recall_at_threshold": 0.6166308480740619,
+    "risk_roc_auc": 0.6190646364959669,
+    "test_risk_prevalence": 0.3440646152096013,
+    "test_rows": 52743,
+    "true_nonrisks_unflagged": 18911,
+    "true_risks_flagged": 11190
+  },
+  "train_fingerprint": "d34ce13e1ec32a4eb390b6c8442ab2fa192ee3bad6201db1ec944c7be5a39d59",
+  "train_rows": 157262,
+  "training_partition": "train_only",
+  "validation_pr_auc_risk": 0.4588185339502976,
+  "validation_rows": 49386,
+  "version": "v0002"
+}
