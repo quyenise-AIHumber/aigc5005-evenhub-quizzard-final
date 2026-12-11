@@ -1,0 +1,28 @@
+{
+  "candidate_sha256": "aeafe0a7096db338a7b4014bfbf75cef3222babcff79ec83f9f8da375331c38d",
+  "model_seed": 11,
+  "note": "No row-level learner predictions exported",
+  "selected": "pytorch_mlp",
+  "source_sha256": "162ef8d2d28bcbfea6591a282994062bd8d5eaa00636544292a0d268dca6e5da",
+  "test": {
+    "accuracy_at_threshold": 0.570710805225338,
+    "budget_alert_count": 10549,
+    "budget_fraction": 0.2,
+    "false_alarms": 15685,
+    "missed_risks": 6957,
+    "precision_at_budget": 0.4823205991089203,
+    "recall_at_budget": 0.2803769218052571,
+    "risk_f2_at_threshold": 0.5625207363542222,
+    "risk_pr_auc": 0.45260133186502266,
+    "risk_precision_at_threshold": 0.41637209302325584,
+    "risk_recall_at_threshold": 0.6166308480740619,
+    "risk_roc_auc": 0.6190646364959669,
+    "test_risk_prevalence": 0.3440646152096013,
+    "test_rows": 52743,
+    "true_nonrisks_unflagged": 18911,
+    "true_risks_flagged": 11190
+  },
+  "test_evaluated_once": true,
+  "train_fingerprint": "d34ce13e1ec32a4eb390b6c8442ab2fa192ee3bad6201db1ec944c7be5a39d59",
+  "version": "v0002"
+}
